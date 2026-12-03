@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#561217">
+<title>安積黎明 マイページ</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<style>
+:root{--brand:#561217;--brand2:#7a2026;--green:#3d8b40;--navy:#283a8c;--bg:#f6f3f1;--card:#fff;--ink:#231f1e;--sub:#6d6562;--line:#e7dfdb;--soft:#f3e9e9;--warn:#b3261e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--brand);color:#fff;display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left));position:sticky;top:0;z-index:20}
+.top img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:50%;padding:2px}
+.top .ttl{font-weight:900;font-size:18px;line-height:1.2;flex:1}
+.top .ttl small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.tabs{display:flex;gap:4px;background:var(--brand);padding:0 12px}
+.tabs button{flex:1;background:none;border:0;color:#f1d9da;padding:10px 4px;font-weight:700;border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
+.tabs button.on{color:#fff;border-color:#fff}
+.banner{background:#fff4d6;color:#6a4b00;padding:8px 16px;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:14px 14px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:20px;margin:4px 0 12px;line-height:1.3}
+h3{font-size:16px;margin:14px 0 8px}
+.sub{color:var(--sub);font-size:14px}
+.datebar{display:flex;align-items:center;gap:8px}
+.datebar .d{flex:1;text-align:center}
+.datebar .d b{font-size:22px;font-weight:900}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer}
+.iconbtn:disabled{opacity:.3}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle;background:var(--soft);color:var(--brand)}
+.badge.休日{background:#e7eefb;color:var(--navy)}.badge.長期休業{background:#e5f3e5;color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip input{border:0;padding:0;font-size:14px;background:none}
+.tline{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px;margin:6px 0 4px}
+.field{margin-top:14px}
+.field>label{font-weight:700;display:block;margin-bottom:6px}
+.tm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tm input{width:72px;text-align:right;font-size:22px;font-weight:700;padding:6px 8px;border:1px solid var(--line);border-radius:10px;min-height:48px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:14px}
+textarea,select.in,.in{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;background:#fff}
+textarea{min-height:72px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 20px;font-weight:700;min-height:48px;cursor:pointer;background:var(--brand);color:#fff}
+.btn.sec{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status{font-size:14px;color:var(--sub)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.meter{background:#eee6e3;height:10px;border-radius:5px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--brand2)}
+.meter i.ok{background:var(--green)}
+.big{font-size:24px;font-weight:900}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:6px}
+.seg button{border:0;background:#fff;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--brand);color:#fff}
+.chartbox{position:relative;height:250px}
+.memo{border-top:1px solid var(--line);padding:8px 0;cursor:pointer}
+.memo b{font-size:13px;color:var(--brand)}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:6px;text-align:center;font-size:14px}
+th{background:var(--soft)}
+td input{width:100%;min-width:56px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:8px 6px;font-size:16px}
+td.l,th.l{text-align:left}
+tbody th.l{white-space:nowrap;width:1%}
+tbody th.l .sub{font-weight:400;font-size:11px}
+.scroll{overflow-x:auto}
+.ok{color:var(--green);font-weight:700}.ng{color:var(--warn);font-weight:700}
+.exam{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.exam:first-child{border-top:0}
+.tag{font-size:12px;border-radius:6px;padding:2px 8px;background:#eee;white-space:nowrap}
+.tag.done{background:#e5f3e5;color:var(--green);font-weight:700}
+.tag.mid{background:#fff4d6;color:#6a4b00}
+.res{border:1px solid var(--line);border-radius:10px;max-height:300px;overflow:auto;margin-top:8px}
+.res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:10px 12px;cursor:pointer;font-size:14px}
+.res button small{color:var(--sub)}
+.uni h4{margin:0 0 6px;font-size:16px}
+.cmp td:first-child{text-align:left}
+.ckl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.ckl label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;min-height:38px;background:#fff}
+.ckl input{width:18px;height:18px;accent-color:var(--brand);margin:0}
+.ckl label:has(input:checked){border-color:var(--brand);background:var(--soft);color:var(--brand);font-weight:700}
+details.sub-r{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fff}
+details.sub-r summary{font-weight:700;cursor:pointer}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.footbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:15}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30;max-width:90vw}
+.toast.on{opacity:.95}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+.modal.on{display:flex}
+.modal .card{max-width:420px;width:100%}
+.err{border-color:var(--warn)}
+.top .out{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer;min-height:34px}
+.login{max-width:460px;margin:24px auto;text-align:center}
+.login .crest{width:84px;height:84px;object-fit:contain;margin:6px auto 10px;display:block}
+.login h1{font-size:26px;margin:0 0 6px;font-weight:900;color:var(--brand)}
+.gbtn{display:flex;justify-content:center;margin:10px 0;min-height:44px}
+.divider{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:13px;margin:16px 0 8px}
+.divider:before,.divider:after{content:"";flex:1;border-top:1px solid var(--line)}
+.form{display:grid;gap:12px;text-align:left}
+.form label{font-weight:700;font-size:14px;display:grid;gap:4px}
+.form .two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.tm input{width:64px}th,td{padding:4px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><img id="logo" alt="" hidden><div class="ttl"><span id="appName">安積黎明 マイページ</span><small id="who"></small></div><button class="out" id="logout" hidden>ログアウト</button></header>
+<nav class="tabs" id="tabs" hidden>
+  <button data-v="home" class="on">記録</button><button data-v="exams">模試</button><button data-v="targets">目標設定</button>
+</nav>
+<div class="banner" id="banner" hidden></div>
+<main id="app"><div class="card">読み込み中…</div></main>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="card" id="modalBody"></div></div>
+
+<script>
+{
+/* ===== 設定（設置するときに書きかえる） ===== */
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbwx18i_YP5gdxYapLM3R-gl8zsyYyhM8SGhSlSfh3riOcTfwc1-haI1UgyOwnAVaqYc3A/exec',
+  CLIENT_ID: '15092116606-3dbrdl6c1r7mgqirf92v76jgqh9oh0ke.apps.googleusercontent.com',
+};
+/* ============================================== */
+const AS = new URLSearchParams(location.search).get('as') || '';
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TOKEN = '';
+try { TOKEN = sessionStorage.getItem('mp_token') || ''; } catch (e) {}
+async function call(fn, ...args) {
+  if (!TOKEN) { showLogin(); throw new Error('ログインしてください'); }
+  let r;
+  try {
+    const res = await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ fn, token: TOKEN, as: AS, args }) });
+    r = await res.json();
+  } catch (e) { throw new Error('通信できませんでした。電波の良いところでもう一度試してください。'); }
+  if (!r.ok) {
+    if (r.code === 'AUTH') { setToken(''); showLogin(r.error); }
+    const err = new Error(r.error); err.code = r.code; throw err;
+  }
+  return r.v;
+}
+function setToken(t) { TOKEN = t; try { t ? sessionStorage.setItem('mp_token', t) : sessionStorage.removeItem('mp_token'); } catch (e) {} }
+const WD = ['日','月','火','水','木','金','土'];
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const fd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const add = (s, n) => { const d = pd(s); d.setDate(d.getDate()+n); return fd(d); };
+const md = s => { const d = pd(s); return (d.getMonth()+1) + '/' + d.getDate(); };
+const label = s => { const d = pd(s); return (d.getMonth()+1) + '月' + d.getDate() + '日(' + WD[d.getDay()] + ')'; };
+const hm = m => m == null ? '—' : (m >= 60 ? Math.floor(m/60) + '時間' : '') + (m % 60 || m < 60 ? Math.round(m % 60) + '分' : '');
+const num = v => v === '' || v == null || isNaN(Number(v)) ? null : Number(v);
+let toastT;
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600); };
+const fail = e => toast((e && e.message) || String(e));
+
+const S = { boot:null, days:{}, sel:null, period:'4w', charts:{}, view:'home', curId:null };
+
+/* ───── ログイン・新規登録 ───── */
+function gisReady() { return new Promise(res => { const t = setInterval(() => { if (window.google && google.accounts && google.accounts.id) { clearInterval(t); res(); } }, 100); }); }
+let gisInit = false;
+async function initGis() {
+  await gisReady();
+  if (gisInit) return;
+  google.accounts.id.initialize({ client_id: CONFIG.CLIENT_ID, callback: onCredential, auto_select: true, cancel_on_tap_outside: true, ux_mode: 'popup' });
+  gisInit = true;
+}
+async function onCredential(resp) {
+  setToken(resp.credential);
+  app.innerHTML = '<div class="card">確認中…</div>';
+  start();
+}
+async function showLogin(msg) {
+  S.boot = null;
+  $('#tabs').hidden = true; $('#logout').hidden = true; $('#who').textContent = '';
+  app.innerHTML = `<section class="card login">
+    <img class="crest" id="crest" alt="" hidden>
+    <h1>安積黎明 マイページ</h1>
+    <p class="sub">学習時間・スマホ時間の記録と、模試のふりかえり</p>
+    ${msg ? `<p class="ng">${esc(msg)}</p>` : ''}
+    <div class="divider">はじめての人</div>
+    <div class="gbtn" id="gUp"></div>
+    <p class="sub">新規登録：Googleアカウントを選んだあと、学年・組・番号・氏名を入力します。</p>
+    <div class="divider">登録した人</div>
+    <div class="gbtn" id="gIn"></div>
+    <p class="sub" style="margin-top:14px">個人のGmail、または学校のアカウント（fcs.ed.jp）が使えます。<br>毎回同じアカウントでログインしてください。</p></section>`;
+  if ($('#logo').getAttribute('src')) { $('#crest').src = $('#logo').getAttribute('src'); $('#crest').hidden = false; }
+  await initGis();
+  const opt = t => ({ type:'standard', theme:'outline', size:'large', shape:'pill', text:t, logo_alignment:'left', locale:'ja', width: 280 });
+  google.accounts.id.renderButton($('#gUp'), opt('signup_with'));
+  google.accounts.id.renderButton($('#gIn'), opt('signin_with'));
+  if (!msg) google.accounts.id.prompt();
+}
+function showRegister(me, msg) {
+  $('#tabs').hidden = true; $('#logout').hidden = false;
+  const fy = new Date().getMonth() >= 3 ? new Date().getFullYear() : new Date().getFullYear() - 1;
+  app.innerHTML = `<section class="card login"><h1>新規登録</h1>
+    <p class="sub">${esc(me.email)} で登録します。<br>${fy}年度の学年・組・番号を入力してください。</p>
+    ${msg ? `<p class="ng">${esc(msg)}</p>` : ''}
+    <form class="form" id="reg">
+      <div class="two">
+        <label>学年<select class="in" name="grade" required><option value="">選ぶ</option><option>1</option><option>2</option><option>3</option></select></label>
+        <label>組<input class="in" name="cls" required maxlength="4" inputmode="numeric" placeholder="例：4"></label>
+        <label>番号<input class="in" name="no" required type="number" min="1" max="60" inputmode="numeric" placeholder="例：12"></label>
+      </div>
+      <label>氏名<input class="in" name="name" required maxlength="40" autocomplete="name" value="${esc(me.gname || '')}" placeholder="例：黎明 花子"></label>
+      <label>ふりがな<input class="in" name="kana" maxlength="40" placeholder="例：れいめい はなこ"></label>
+      <p class="sub" style="margin:0">同じ学年・組・番号はひとりしか登録できません。まちがえたときは担任の先生に連絡してください。</p>
+      <button class="btn" type="submit">この内容で登録する</button>
+      <button class="btn sec" type="button" id="other">別のアカウントでログインする</button>
+    </form></section>`;
+  $('#other').onclick = logout;
+  $('#reg').onsubmit = async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    const btn = e.target.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = '登録中…';
+    try { handleMe(await call('apiRegister', f)); }
+    catch (err) { if (err.code !== 'AUTH') showRegister(Object.assign(me, { gname: f.name }), err.message); }
+  };
+}
+function handleMe(me) {
+  if (me.logo) { $('#logo').src = me.logo; $('#logo').hidden = false; }
+  if (me.state === 'unregistered') return showRegister(me);
+  if (me.state === 'pending') {
+    $('#logout').hidden = false;
+    app.innerHTML = `<section class="card login"><h1>登録を受け付けました</h1><p>先生の承認が終わると使えるようになります。しばらくしてから、もう一度開いてください。</p><p class="sub">${esc(me.email)}</p><button class="btn sec" id="re">もう一度確かめる</button></section>`;
+    $('#re').onclick = start; return;
+  }
+  const b = me.boot;
+  S.boot = b; S.sel = b.today; S.days = {};
+  $('#appName').textContent = b.appName;
+  if (b.logo) { $('#logo').src = b.logo; $('#logo').hidden = false; }
+  const a = b.aff;
+  $('#who').textContent = a.grade + '年' + (a.cls ? a.cls + '組' : '') + (a.no ? a.no + '番' : '') + '　' + b.user.name;
+  if (b.user.preview) { $('#banner').hidden = false; $('#banner').textContent = '確認モード：' + b.user.name + ' さんの画面を表示しています（保存はできません）'; }
+  $('#tabs').hidden = false; $('#logout').hidden = false;
+  route(parseHash());
+}
+async function start() {
+  if (!TOKEN) return showLogin();
+  try { handleMe(await call('apiMe')); }
+  catch (e) { if (e.code !== 'AUTH') app.innerHTML = '<div class="card err"><h2>開けませんでした</h2><p>' + esc(e.message || e) + '</p></div>'; }
+}
+function logout() {
+  setToken('');
+  try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+  $('#banner').hidden = true;
+  showLogin();
+}
+$('#logout').onclick = logout;
+
+/* ───── 画面の切り替え（URLの # で管理） ───── */
+function parseHash() {
+  const h = location.hash.replace(/^#/, '');
+  if (h.startsWith('exam-')) return { v:'exam', id: decodeURIComponent(h.slice(5)) };
+  if (h === 'exams' || h === 'targets') return { v:h };
+  return { v:'home' };
+}
+function hashOf(st) { return st.v === 'exam' ? '#exam-' + encodeURIComponent(st.id) : st.v === 'home' ? '#home' : '#' + st.v; }
+window.addEventListener('hashchange', () => { if (!S.boot) return; const st = parseHash(); if (st.v === S.view && st.id === S.curId) return; leaveExam().then(() => route(st)); });
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go({v:b.dataset.v}));
+function go(st) { leaveExam().then(() => { S.curId = st.id; S.view = st.v; location.hash = hashOf(st); route(st); }); }
+function route(st) {
+  S.view = st.v; S.curId = st.id;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === (st.v === 'exam' ? 'exams' : st.v)));
+  Object.values(S.charts).forEach(c => c.destroy()); S.charts = {};
+  window.scrollTo(0, 0);
+  if (st.v === 'exams') return viewExams();
+  if (st.v === 'exam') return viewExam(st.id);
+  if (st.v === 'targets') return viewTargets();
+  return viewHome();
+}
+function modal(html) { $('#modalBody').innerHTML = html; $('#modal').classList.add('on'); }
+function closeModal() { $('#modal').classList.remove('on'); }
+
+/* ───── 記録（ホーム） ───── */
+function periodFrom() {
+  const t = S.boot.today;
+  if (S.period === 'month') return t.slice(0, 8) + '01';
+  if (S.period === '3m') return add(t, -89);
+  return add(t, -27);
+}
+async function loadRange() {
+  const t = S.boot.today, f = periodFrom();
+  const from = f < add(t, -6) ? f : add(t, -6);
+  const r = await call('apiDaily', from, t);
+  r.days.forEach(d => S.days[d.d] = d);
+}
+async function viewHome() {
+  app.innerHTML = '<section class="card" id="editor"></section><section class="card" id="summary"></section><section class="card" id="charts"></section>';
+  renderEditor(true);
+  try { await loadRange(); } catch (e) { return fail(e); }
+  if (S.view !== 'home') return;
+  renderEditor(); renderSummary(); renderCharts();
+}
+async function selectDate(d) {
+  if (d > S.boot.today) d = S.boot.today;
+  if (d < S.boot.minDate) d = S.boot.minDate;
+  S.sel = d;
+  if (!S.days[d]) { renderEditor(true); try { const r = await call('apiDaily', d, d); r.days.forEach(x => S.days[x.d] = x); } catch (e) { fail(e); } }
+  renderEditor();
+}
+function tmInputs(id, v) {
+  const h = v == null ? '' : Math.floor(v/60), m = v == null ? '' : v % 60;
+  return `<div class="tm"><input id="${id}H" type="number" inputmode="numeric" min="0" max="24" value="${h}" placeholder="0" aria-label="時間">時間
+    <input id="${id}M" type="number" inputmode="numeric" min="0" max="59" step="5" value="${m}" placeholder="0" aria-label="分">分</div>
+    <div class="quick">${[-15,15,30,60].map(n => `<button type="button" data-q="${id}" data-n="${n}">${n>0?'+':'−'}${Math.abs(n)>=60?Math.abs(n)/60+'時間':Math.abs(n)+'分'}</button>`).join('')}<button type="button" data-q="${id}" data-n="0">クリア</button></div>`;
+}
+function readTm(id) {
+  const h = num($('#'+id+'H').value), m = num($('#'+id+'M').value);
+  if (h == null && m == null) return null;
+  return Math.max(0, Math.round((h||0)*60 + (m||0)));
+}
+function setTm(id, v) {
+  $('#'+id+'H').value = v == null ? '' : Math.floor(v/60);
+  $('#'+id+'M').value = v == null ? '' : v % 60;
+}
+function renderEditor(loading) {
+  const el = $('#editor'); if (!el) return;
+  const d = S.sel, r = S.days[d] || {}, t = S.boot.today;
+  const rel = d === t ? '今日' : d === add(t, -1) ? '昨日' : '';
+  el.innerHTML = `
+    <div class="datebar">
+      <button class="iconbtn" id="prev" aria-label="前の日" ${d <= S.boot.minDate ? 'disabled' : ''}>‹</button>
+      <div class="d"><div class="sub">${rel || '　'}</div><b>${label(d)}</b>${r.kind ? `<span class="badge ${esc(r.kind)}">${esc(r.vac || r.kind)}</span>` : ''}</div>
+      <button class="iconbtn" id="next" aria-label="次の日" ${d >= t ? 'disabled' : ''}>›</button>
+    </div>
+    <div class="chips">
+      <button class="chip ${d===t?'on':''}" data-d="${t}">今日</button>
+      <button class="chip ${d===add(t,-1)?'on':''}" data-d="${add(t,-1)}">昨日</button>
+      <label class="chip">日付を選ぶ <input type="date" id="pick" value="${d}" min="${S.boot.minDate}" max="${t}"></label>
+    </div>
+    ${loading ? '<p class="sub">読み込み中…</p>' : `
+    <div class="tline">この日の目標：学習 <b>${hm(r.ts)}</b>　／　スマホ <b>${hm(r.tp)}</b> 以内</div>
+    <div class="field"><label>学習時間 <span class="sub">（授業以外：家・塾・自習室）</span></label>${tmInputs('st', r.s)}</div>
+    <div class="field"><label>スマホ時間 <span class="sub">（スクリーンタイムの数字）</span></label>${tmInputs('ph', r.p)}</div>
+    <div class="field"><label for="memo">メモ</label><textarea id="memo" maxlength="500" placeholder="何を勉強した？ 気づいたこと、明日やること">${esc(r.m)}</textarea></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="save">保存する</button><span class="status" id="st"></span></div>`}`;
+  $('#prev').onclick = () => selectDate(add(d, -1));
+  $('#next').onclick = () => selectDate(add(d, 1));
+  el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => selectDate(b.dataset.d));
+  $('#pick').onchange = e => e.target.value && selectDate(e.target.value);
+  if (loading) return;
+  el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => {
+    const id = b.dataset.q, n = Number(b.dataset.n);
+    setTm(id, n === 0 ? null : Math.min(1440, Math.max(0, (readTm(id) || 0) + n)));
+    $('#st').textContent = '未保存';
+  });
+  el.querySelectorAll('input,textarea').forEach(i => i.addEventListener('input', () => { const s = $('#st'); if (s) s.textContent = '未保存'; }));
+  $('#save').onclick = saveDay;
+}
+async function saveDay() {
+  const s = readTm('st'), p = readTm('ph'), m = $('#memo').value.trim();
+  if ((s != null && s > 1440) || (p != null && p > 1440)) return toast('24時間以内で入力してください');
+  const btn = $('#save'); btn.disabled = true; $('#st').textContent = '保存中…';
+  try {
+    await call('apiSaveDay', S.sel, s, p, m);
+    Object.assign(S.days[S.sel], { s, p, m });
+    $('#st').textContent = '保存しました'; toast('保存しました');
+    renderSummary(); renderCharts();
+  } catch (e) { $('#st').textContent = ''; fail(e); }
+  btn.disabled = false;
+}
+function stats(list) {
+  const rec = list.filter(x => x.s != null);
+  const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
+  return { n: list.length, rec: rec.length, s: avg(rec.map(x => x.s)), ts: avg(list.filter(x => x.ts != null).map(x => x.ts)),
+    p: avg(list.filter(x => x.p != null).map(x => x.p)), tp: avg(list.filter(x => x.tp != null).map(x => x.tp)), total: rec.reduce((a, x) => a + x.s, 0) };
+}
+function renderSummary() {
+  const el = $('#summary'); if (!el) return;
+  const t = S.boot.today, week = [];
+  for (let i = 6; i >= 0; i--) { const x = S.days[add(t, -i)]; if (x) week.push(x); }
+  const box = (ttl, list) => {
+    const st = stats(list);
+    if (!st.n) return `<div><b>${ttl}</b><p class="sub">この7日間にはありません</p></div>`;
+    const pct = st.s != null && st.ts ? Math.min(100, Math.round(st.s / st.ts * 100)) : 0;
+    return `<div><b>${ttl}</b> <span class="sub">${st.rec}/${st.n}日 記録</span>
+      <div><span class="big">${hm(st.s)}</span> <span class="sub">／ 目標 ${hm(st.ts)}</span></div>
+      <div class="meter"><i class="${pct>=100?'ok':''}" style="width:${pct}%"></i></div>
+      <div class="sub" style="margin-top:4px">スマホ ${hm(st.p)}（目標 ${hm(st.tp)} 以内）${st.p != null && st.tp != null ? (st.p <= st.tp ? ' <span class="ok">達成</span>' : ' <span class="ng">オーバー</span>') : ''}</div></div>`;
+  };
+  el.innerHTML = `<h2>直近7日間の1日平均</h2><div class="sum">${box('平日', week.filter(x => x.kind === '平日'))}${box('休日・長期休業', week.filter(x => x.kind !== '平日'))}</div>`;
+}
+function renderCharts() {
+  const el = $('#charts'); if (!el) return;
+  const f = periodFrom(), t = S.boot.today;
+  const list = Object.values(S.days).filter(x => x.d >= f && x.d <= t).sort((a, b) => a.d < b.d ? -1 : 1);
+  const all = stats(list);
+  el.innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="margin:0">学習時間の記録</h2>
+    <div class="seg">${[['4w','4週間'],['month','今月'],['3m','3か月']].map(([k,n]) => `<button data-p="${k}" class="${S.period===k?'on':''}">${n}</button>`).join('')}</div></div>
+    <p class="sub">この期間の合計 <b>${hm(all.total)}</b>（${all.rec}日記録）。棒をタップするとその日を開きます。</p>
+    <h3>平日</h3><div class="chartbox"><canvas id="c1"></canvas></div>
+    <h3>休日・長期休業</h3><div class="chartbox"><canvas id="c2"></canvas></div>
+    <h3>メモ</h3><div id="memos"></div>`;
+  el.querySelectorAll('[data-p]').forEach(b => b.onclick = async () => {
+    S.period = b.dataset.p; renderCharts();
+    try { await loadRange(); } catch (e) { return fail(e); }
+    renderCharts();
+  });
+  Object.values(S.charts).forEach(c => c.destroy()); S.charts = {};
+  if (window.Chart) {
+    S.charts.c1 = dayChart($('#c1'), list.filter(x => x.kind === '平日'));
+    S.charts.c2 = dayChart($('#c2'), list.filter(x => x.kind !== '平日'));
+  } else el.querySelectorAll('.chartbox').forEach(b => b.innerHTML = '<p class="sub">グラフを読み込めませんでした。</p>');
+  const memos = list.filter(x => x.m).reverse();
+  $('#memos').innerHTML = memos.length ? memos.map(x => `<div class="memo" data-d="${x.d}"><b>${label(x.d)}</b><div>${esc(x.m)}</div></div>`).join('') : '<p class="sub">この期間のメモはまだありません。</p>';
+  $('#memos').querySelectorAll('[data-d]').forEach(m => m.onclick = () => { selectDate(m.dataset.d); window.scrollTo({top:0, behavior:'smooth'}); });
+}
+function dayChart(cv, list) {
+  if (!list.length) { cv.parentNode.innerHTML = '<p class="sub">この期間にはありません。</p>'; return { destroy(){} }; }
+  const h = v => v == null ? null : Math.round(v / 6) / 10;
+  const differs = list.some(x => x.ss != null && x.ss !== x.ts);
+  const ds = [
+    { type:'bar', label:'学習時間', data:list.map(x => h(x.s)), backgroundColor:list.map(x => x.kind === '長期休業' ? '#3d8b40' : '#7a2026'), borderRadius:4, order:3 },
+    { type:'line', label:'学習の目標', data:list.map(x => h(x.ts)), borderColor:'#1f6b23', borderDash:[6,4], borderWidth:2, pointRadius:0, stepped:'middle', order:1 },
+    { type:'line', label:'スマホ時間', data:list.map(x => h(x.p)), borderColor:'#283a8c', backgroundColor:'#283a8c', borderWidth:2, pointRadius:3, spanGaps:true, order:2 },
+    { type:'line', label:'スマホの目標', data:list.map(x => h(x.tp)), borderColor:'rgba(40,58,140,.45)', borderDash:[3,3], borderWidth:2, pointRadius:0, stepped:'middle', order:1 },
+  ];
+  if (differs) ds.push({ type:'line', label:'学校の目標', data:list.map(x => h(x.ss)), borderColor:'rgba(31,107,35,.3)', borderWidth:2, pointRadius:0, stepped:'middle', order:1 });
+  return new Chart(cv, {
+    data: { labels: list.map(x => md(x.d) + '(' + WD[pd(x.d).getDay()] + ')'), datasets: ds },
+    options: {
+      responsive:true, maintainAspectRatio:false, animation:false,
+      scales: { y: { beginAtZero:true, title:{ display:true, text:'時間' } }, x: { ticks:{ maxRotation:0, autoSkip:true, font:{ size:11 } } } },
+      plugins: { legend: { labels:{ boxWidth:14, font:{ size:12 } } }, tooltip: { callbacks: { label: c => c.dataset.label + '：' + hm(c.raw == null ? null : Math.round(c.raw * 60)) } } },
+      onClick: (e, els) => { if (els.length) { selectDate(list[els[0].index].d); window.scrollTo({top:0, behavior:'smooth'}); } },
+    },
+  });
+}
+
+/* ───── 目標設定 ───── */
+async function viewTargets() {
+  app.innerHTML = '<div class="card">読み込み中…</div>';
+  let r; try { r = await call('apiTargets'); } catch (e) { return fail(e); }
+  const K = ['平日','休日','長期休業'];
+  const cell = (k, f) => { const mine = r.targets[k].mine[f], sc = r.targets[k].school[f];
+    return `<td><div class="sub">学校：${hm(sc)}</div><div class="tm" style="justify-content:center"><input data-k="${k}" data-f="${f}" data-u="h" type="number" inputmode="numeric" min="0" max="24" value="${mine==null?'':Math.floor(mine/60)}" placeholder="${sc==null?'':Math.floor(sc/60)}" style="width:60px;font-size:18px">時間<input data-k="${k}" data-f="${f}" data-u="m" type="number" inputmode="numeric" min="0" max="59" step="5" value="${mine==null?'':mine%60}" placeholder="${sc==null?'':sc%60}" style="width:60px;font-size:18px">分</div></td>`; };
+  app.innerHTML = `<section class="card"><h2>${r.fy}年度の自分の目標</h2>
+    <p class="sub">はじめは学校の目標が入っています。自分で変えるときだけ入力してください。空欄にすると学校の目標に戻ります。グラフには、変えた目標と学校の目標が両方表示されます。</p>
+    <div class="scroll"><table><thead><tr><th class="l">区分</th><th>学習時間（1日）</th><th>スマホ時間（1日・以内）</th></tr></thead>
+    <tbody>${K.map(k => `<tr><th class="l">${k}</th>${cell(k,'s')}${cell(k,'p')}</tr>`).join('')}</tbody></table></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="tsave">保存する</button><button class="btn sec" id="treset">すべて学校の目標に戻す</button></div></section>`;
+  $('#treset').onclick = () => app.querySelectorAll('[data-k]').forEach(i => i.value = '');
+  $('#tsave').onclick = async () => {
+    const o = {};
+    K.forEach(k => { o[k] = {}; ['s','p'].forEach(f => {
+      const h = num(app.querySelector(`[data-k="${k}"][data-f="${f}"][data-u="h"]`).value), m = num(app.querySelector(`[data-k="${k}"][data-f="${f}"][data-u="m"]`).value);
+      o[k][f] = h == null && m == null ? null : (h||0)*60 + (m||0);
+    }); });
+    try { await call('apiSaveTargets', o); S.days = {}; toast('目標を保存しました'); } catch (e) { fail(e); }
+  };
+}
+
+/* ───── 模試一覧 ───── */
+const SUBCOL = { '国語':'#b23a48','数学':'#283a8c','英語':'#d98e04','理科':'#3d8b40','地歴公民':'#7b5ea7' };
+const subColor = (s, i) => SUBCOL[s] || SUBCOL[Object.keys(SUBCOL).find(k => s.startsWith(k.slice(0,2)))] || ['#888','#5b8a9a','#a0522d','#6b8e23'][i % 4];
+async function viewExams() {
+  app.innerHTML = '<div class="card">読み込み中…</div>';
+  let r; try { r = await call('apiExams'); } catch (e) { return fail(e); }
+  S.exams = r.exams;
+  const types = [...new Set(r.exams.map(x => x.type).filter(Boolean))];
+  S.etype = S.etype && types.includes(S.etype) ? S.etype : (types[0] || '');
+  const status = x => x.confirmed ? `<span class="tag done">確定 ${md(x.confirmed)}</span>` : Object.keys(x.result).some(k => x.result[k] && x.result[k].dev != null) ? '<span class="tag mid">結果入力済</span>' : Object.keys(x.target).length ? '<span class="tag mid">目標入力済</span>' : '<span class="tag">未入力</span>';
+  app.innerHTML = `<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">偏差値の推移</h2>
+      <div class="seg">${types.map(t => `<button data-t="${esc(t)}" class="${S.etype===t?'on':''}">${esc(t)}</button>`).join('')}</div></div>
+      <p class="sub">進研と全統は受ける人が違うので、別々に見ます。点線は総合の目標。</p>
+      <div class="chartbox" style="height:280px"><canvas id="ec"></canvas></div></section>
+    <section class="card"><h2>模試一覧</h2>${r.exams.length ? r.exams.map(x => `<div class="exam" data-id="${esc(x.id)}"><div><b>${esc(x.name)}</b><div class="sub">${x.grade}年　${x.date ? label(x.date) : ''}　${esc(x.set)}</div></div>${status(x)}</div>`).join('') : '<p class="sub">登録されている模試はまだありません。</p>'}</section>`;
+  app.querySelectorAll('[data-id]').forEach(e => e.onclick = () => go({v:'exam', id:e.dataset.id}));
+  app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.etype = b.dataset.t; viewExams(); });
+  const list = r.exams.filter(x => x.type === S.etype);
+  if (!window.Chart || !list.length) return;
+  const subs = [...new Set(list.flatMap(x => x.subjects))];
+  const v = (o, s) => o && o[s] && o[s].dev != null && o[s].dev !== '' ? Number(o[s].dev) : null;
+  const ds = subs.map((s, i) => ({ label:s, data:list.map(x => v(x.result, s)), borderColor:subColor(s,i), backgroundColor:subColor(s,i), borderWidth:2, pointRadius:4, spanGaps:true }));
+  ds.unshift({ label:'総合', data:list.map(x => v(x.result,'総合')), borderColor:'#231f1e', backgroundColor:'#231f1e', borderWidth:4, pointRadius:5, spanGaps:true });
+  ds.push({ label:'総合の目標', data:list.map(x => v(x.target,'総合')), borderColor:'#231f1e', borderDash:[6,4], borderWidth:2, pointRadius:3, pointStyle:'rectRot', spanGaps:true });
+  S.charts.ec = new Chart($('#ec'), { type:'line', data:{ labels:list.map(x => x.name.replace(/模試\s*/,'')), datasets:ds },
+    options:{ responsive:true, maintainAspectRatio:false, animation:false, scales:{ y:{ title:{ display:true, text:'偏差値' }, suggestedMin:40, suggestedMax:65 } }, plugins:{ legend:{ labels:{ boxWidth:14, font:{ size:12 } } } } } });
+}
+
+/* ───── 模試ページ ───── */
+const CAUSES = ['A 基礎知識が足りない','B 解き方を知らない','C 時間が足りない','D ケアレスミス','E 未習範囲','F 復習不足','G 学習時間が少ない','H 問題文の読み違い','I 体調・睡眠','J その他'];
+const LACKS = ['毎日の学習習慣','授業の予習・復習','単語・用語の暗記','計算力','長文を読む速さ','記述・説明する力','模試の解き直し','計画を立てて守る力','スマホとの距離'];
+let E = null, autoT = null;
+const getP = (o, p) => p.split('.').reduce((a, k) => a == null ? undefined : a[k], o);
+const setP = (o, p, v) => { const ks = p.split('.'); let a = o; ks.slice(0,-1).forEach(k => { if (a[k] == null || typeof a[k] !== 'object') a[k] = /^\d+$/.test(k) ? [] : {}; a = a[k]; }); a[ks.at(-1)] = v; };
+
+async function viewExam(id) {
+  app.innerHTML = '<div class="card">読み込み中…</div>';
+  let r; try { r = await call('apiExam', id); } catch (e) { return fail(e); }
+  E = Object.assign(r, { dirty:false, search:[{},{}] });
+  const d = E.data;
+  d.choices = d.choices || [null, null]; d.choiceText = d.choiceText || ['', ''];
+  d.ideas = d.ideas || [{},{},{}]; d.plans = d.plans || [{},{},{}];
+  renderExam();
+}
+function subsAll() { return E.subjects.map(s => s.name).concat(['総合']); }
+function sumPt(kind) { const o = E.data[kind] || {}; const v = E.subjects.map(s => num(getP(o, s.name + '.pt'))); return v.some(x => x == null) ? null : v.reduce((a, b) => a + b, 0); }
+function scoreTable(kind) {
+  const isRes = kind === 'result', T = E.data.target || {};
+  const sum = sumPt(kind);
+  return `<div class="scroll"><table><thead><tr><th class="l">科目</th><th>偏差値</th><th>点数</th>${isRes ? '<th>目標と比べて</th>' : ''}</tr></thead><tbody>
+    ${subsAll().map(s => { const full = (E.subjects.find(x => x.name === s) || {}).full;
+      const dev = getP(E.data, kind + '.' + s + '.dev'), td = getP(T, s + '.dev');
+      const cmp = isRes && num(dev) != null && num(td) != null ? (Number(dev) >= Number(td) ? `<span class="ok">届いた（+${(dev - td).toFixed(1)}）</span>` : `<span class="ng">あと ${(td - dev).toFixed(1)}</span>`) : '';
+      return `<tr><th class="l">${esc(s)}${full ? `<div class="sub">${full}点満点</div>` : ''}</th>
+        <td><input type="number" inputmode="decimal" step="0.1" data-p="${kind}.${esc(s)}.dev" value="${esc(dev ?? '')}"></td>
+        <td><input type="number" inputmode="decimal" step="1" data-p="${kind}.${esc(s)}.pt" value="${esc(getP(E.data, kind + '.' + s + '.pt') ?? '')}" ${s === '総合' && sum != null ? `placeholder="${sum}"` : ''}></td>
+        ${isRes ? `<td>${cmp}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>
+    ${isRes ? `<div class="field"><label>校内順位</label><input class="in" data-p="rank" value="${esc(E.data.rank || '')}" placeholder="例：45位／240人" style="max-width:240px"></div>` : ''}
+    <p class="sub">総合点が空欄のときは、科目の合計（${sum ?? '—'}点）を使います。</p>`;
+}
+function myPts(kind, names) { const v = names.map(n => num(getP(E.data, kind + '.' + n + '.pt'))); return v.some(x => x == null) ? null : v.reduce((a, b) => a + b, 0); }
+function uniCard(i) {
+  const code = E.data.choices[i], L = E.lines[i];
+  if (code && L) {
+    const m = L.meta, c = L.cur, ex = E.exam;
+    const priv = m.kubun === '私立', ptOK = c && /^[12]年.*記述$/.test(c.period);
+    const myPt = ptOK ? myPts('result', priv ? (m.bunri === '理' ? ['数学','英語'] : ['国語','英語']) : ['国語','数学','英語']) : null;
+    const myDev = priv ? null : num(getP(E.data, 'result.総合.dev'));
+    const df = (a, b) => { if (a == null || b == null) return ''; const x = Math.round((a - b) * 10) / 10; return x >= 0 ? `<span class="ok">+${x}</span>` : `<span class="ng">${x}</span>`; };
+    let body;
+    if (!c) body = `<p class="sub">この模試（${esc(ex.type || '')}）には合格ラインの比較データがありません。合格ラインは進研模試のデータです。</p>`;
+    else if (c.avgPt == null && c.avgDev == null) body = `<p class="sub">この時期（${esc(c.period)}）のデータはありません。</p>`;
+    else body = `<table class="cmp"><thead><tr><th></th><th>得点${priv ? '（2教科）' : '（国数英）'}</th>${priv ? '' : '<th>偏差値</th>'}</tr></thead><tbody>
+      <tr><td>合格した先輩の平均</td><td>${c.avgPt ?? '—'}</td>${priv ? '' : `<td>${c.avgDev ?? '—'}</td>`}</tr>
+      <tr><td>先輩の下位10%ライン</td><td>${c.lowPt ?? '—'}</td>${priv ? '' : `<td>${c.lowDev ?? '—'}</td>`}</tr>
+      <tr><td><b>自分</b></td><td>${ptOK ? (myPt ?? '<span class="sub">科目の点数を入力</span>') : '<span class="sub">比較なし</span>'}</td>${priv ? '' : `<td>${myDev ?? '<span class="sub">総合偏差値を入力</span>'}</td>`}</tr>
+      <tr><td>平均との差</td><td>${df(myPt, c.avgPt)}</td>${priv ? '' : `<td>${df(myDev, c.avgDev)}</td>`}</tr>
+      <tr><td>下位10%との差</td><td>${df(myPt, c.lowPt)}</td>${priv ? '' : `<td>${df(myDev, c.lowDev)}</td>`}</tr></tbody></table>
+      <p class="sub">${esc(c.period)} の進研模試での、合格者の成績です。${priv ? '私立は' + (m.bunri === '理' ? '数学＋英語' : '国語＋英語') + 'の200点満点で比べています。' : ''}</p>`;
+    const nx = L.next ? `<p>次の目安：<b>${esc(L.next.period)}</b> で先輩の平均は ${L.next.avgPt ?? '—'}点${priv ? '' : '・偏差値 ' + (L.next.avgDev ?? '—')}</p>` : '';
+    const ky = !priv && L.kyote && L.kyote.avg != null ? `<p>共通テスト：合格者の平均 <b>${L.kyote.avg}点</b>（下位10% ${L.kyote.low ?? '—'}点）</p>` : '';
+    return `<div class="uni"><div class="row" style="justify-content:space-between"><h4>第${i+1}志望　${esc(m.univ)} ${esc(m.fac)} ${esc(m.dept)}</h4><button class="chip" data-chg="${i}">変更</button></div>
+      <div class="sub">${esc(m.kubun)}・${esc(m.pref)}・${esc(m.bunri)}系${m.sched ? '・' + esc(m.sched) : ''}${m.method ? '・' + esc(m.method) : ''}</div>${body}${nx}${ky}</div>`;
+  }
+  const sr = E.search[i];
+  return `<div class="uni"><h4>第${i+1}志望</h4>
+    <div class="row"><input class="in" id="q${i}" placeholder="大学名・学部名（例：福島 人文）" value="${esc(sr.q || '')}" style="flex:1;min-width:180px">
+    <select class="in" id="k${i}" style="width:auto">${['','国公立','私立'].map(k => `<option value="${k}" ${sr.k===k?'selected':''}>${k || 'すべて'}</option>`).join('')}</select>
+    <button class="btn sec" data-srch="${i}">検索</button></div>
+    <div class="res" id="r${i}" ${sr.list ? '' : 'hidden'}>${sr.list ? (sr.list.length ? sr.list.map((u, j) => `<button data-pick="${i}" data-j="${j}"><b>${esc(u.univ)}</b> ${esc(u.fac)} ${esc(u.dept)} ${esc(u.method)}<br><small>${esc(u.kubun)}・${esc(u.pref)}・${esc(u.bunri)}系${u.sched ? '・' + esc(u.sched) : ''}</small></button>`).join('') : '<p class="sub" style="padding:10px">見つかりません。大学名を短くして試してください（例：「福島」）。</p>') : ''}</div></div>`;
+}
+function reflectBlock() {
+  return E.subjects.map(s => {
+    const base = 'reflect.' + s.name, r = getP(E.data, base) || {};
+    const dev = num(getP(E.data, 'result.' + s.name + '.dev')), td = num(getP(E.data, 'target.' + s.name + '.dev'));
+    const j = dev != null && td != null ? (dev >= td ? '<span class="ok">届いた</span>' : '<span class="ng">届かなかった</span>') : '';
+    return `<details class="sub-r" ${dev != null && td != null && dev < td ? 'open' : ''}><summary>${esc(s.name)}　${j}</summary>
+      <div class="sub" style="margin-top:6px">原因（当てはまるものすべて）</div>
+      <div class="ckl">${CAUSES.map((c, i) => `<label><input type="checkbox" data-arr="${esc(base)}.causes" value="${i}" ${(r.causes || []).includes(i) ? 'checked' : ''}>${c}</label>`).join('')}</div>
+      <label class="sub">足りなかったこと（どの大問で、なぜ？）</label><textarea data-p="${esc(base)}.lack">${esc(r.lack || '')}</textarea>
+      <label class="sub">足りていたこと・よかったこと</label><textarea data-p="${esc(base)}.good">${esc(r.good || '')}</textarea></details>`;
+  }).join('');
+}
+function renderExam() {
+  const x = E.exam, d = E.data;
+  const subOpts = sel => E.subjects.map(s => `<option ${sel === s.name ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
+  app.innerHTML = `
+    <button class="chip" id="back">‹ 模試一覧</button>
+    <section class="card" style="margin-top:10px"><h2 style="margin:0">${esc(x.name)}</h2>
+      <div class="sub">${x.fy}年度 ${x.grade}年　${x.date ? label(x.date) : ''}　${esc(x.set)}　${E.confirmed ? `<span class="tag done">確定 ${md(E.confirmed)}</span>` : ''}</div></section>
+    <section class="card"><h2>1　目標</h2><p class="sub">模試を受ける前に、取りたい偏差値と点数を書こう。</p>${scoreTable('target')}</section>
+    <section class="card"><h2>2　結果</h2><p class="sub">成績表を見て書き写そう。</p>${scoreTable('result')}</section>
+    <section class="card"><h2>3　志望校と、合格した先輩の成績</h2><div id="uni0">${uniCard(0)}</div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><div id="uni1">${uniCard(1)}</div></section>
+    <section class="card"><h2>4　科目ごとの振り返り</h2><p class="sub">目標に届かなかった科目は開いています。届いた科目も「何がよかったか」を書こう。</p>${reflectBlock()}</section>
+    <section class="card"><h2>5　自分に足りなかったもの</h2>
+      <div class="ckl">${LACKS.map((c, i) => `<label><input type="checkbox" data-arr="lacks" value="${i}" ${(d.lacks || []).includes(i) ? 'checked' : ''}>${c}</label>`).join('')}</div>
+      <textarea data-p="lackText" placeholder="いちばん足りなかったことと、その理由">${esc(d.lackText || '')}</textarea></section>
+    <section class="card"><h2>6　ほかの人に聞いたアイデア</h2><p class="sub">成績が上がった人・下がらなかった人に「何をしていたか」を聞こう。</p>
+      ${[0,1,2].map(i => `<div class="grid3" style="margin-bottom:10px"><input class="in" data-p="ideas.${i}.who" placeholder="だれから（例：部活の先輩）" value="${esc(getP(d,'ideas.'+i+'.who') || '')}">
+        <input class="in" data-p="ideas.${i}.what" placeholder="やっていたこと" value="${esc(getP(d,'ideas.'+i+'.what') || '')}">
+        <select class="in" data-p="ideas.${i}.do">${['','すぐやる','冬休みにやる','自分には合わない'].map(o => `<option value="${o}" ${getP(d,'ideas.'+i+'.do') === o ? 'selected' : ''}>${o || '自分もやる？'}</option>`).join('')}</select></div>`).join('')}</section>
+    <section class="card"><h2>7　次の模試までの行動</h2><p class="sub">「何を・いつ・どれだけ」まで具体的に。</p>
+      ${[0,1,2].map(i => `<div class="grid3" style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--line)">
+        <select class="in" data-p="plans.${i}.subj"><option value="">科目</option>${subOpts(getP(d,'plans.'+i+'.subj'))}</select>
+        <input class="in" data-p="plans.${i}.what" placeholder="何を（例：問題集の2次関数）" value="${esc(getP(d,'plans.'+i+'.what') || '')}">
+        <input class="in" data-p="plans.${i}.when" placeholder="いつ・どれだけ（例：毎朝20分）" value="${esc(getP(d,'plans.'+i+'.when') || '')}">
+        <input class="in" data-p="plans.${i}.check" placeholder="確かめ方（例：週末に解き直し）" value="${esc(getP(d,'plans.'+i+'.check') || '')}"></div>`).join('')}</section>
+    <div class="footbar"><span class="status" id="est" style="align-self:center"></span><button class="btn sec" id="esave">保存</button><button class="btn green" id="econf">確定してPDFを受け取る</button></div>`;
+  bindExam();
+}
+function bindExam() {
+  $('#back').onclick = () => go({v:'exams'});
+  app.querySelectorAll('[data-p]').forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+    const p = el.dataset.p; let v = el.value;
+    if (el.type === 'number') v = v === '' ? null : Number(v);
+    setP(E.data, p, v); dirty();
+    if (/^(result|target)\./.test(p)) refreshCalc();
+  }));
+  app.querySelectorAll('[data-arr]').forEach(el => el.addEventListener('change', () => {
+    const p = el.dataset.arr, a = new Set(getP(E.data, p) || []);
+    el.checked ? a.add(Number(el.value)) : a.delete(Number(el.value));
+    setP(E.data, p, [...a].sort((x, y) => x - y)); dirty();
+  }));
+  bindUni(0); bindUni(1);
+  $('#esave').onclick = () => saveExam(false);
+  $('#econf').onclick = () => {
+    if (S.boot.user.preview) return toast('確認モードでは確定できません');
+    modal(`<h2>確定しますか？</h2><p>確定すると、ふりかえりのPDFが学校のGmail（${esc(S.boot.user.email)}）に届きます。確定したあとも修正して、もう一度送ることができます。</p>
+      <div class="row"><button class="btn green" id="mok">確定する</button><button class="btn sec" id="mno">やめる</button></div>`);
+    $('#mno').onclick = closeModal;
+    $('#mok').onclick = () => { closeModal(); saveExam(true); };
+  };
+}
+function refreshCalc() {
+  // 判定・比較だけ描き直す（入力中の欄はそのまま）
+  ['uni0','uni1'].forEach((id, i) => { if (E.data.choices[i]) { $('#' + id).innerHTML = uniCard(i); bindUni(i); } });
+  app.querySelectorAll('table').forEach(tb => tb.querySelectorAll('tbody tr').forEach(tr => {
+    const inp = tr.querySelector('[data-p^="result."][data-p$=".dev"]'); if (!inp || !tr.cells[3]) return;
+    const s = inp.dataset.p.split('.')[1], dev = num(getP(E.data, 'result.' + s + '.dev')), td = num(getP(E.data, 'target.' + s + '.dev'));
+    tr.cells[3].innerHTML = dev != null && td != null ? (dev >= td ? `<span class="ok">届いた（+${(dev - td).toFixed(1)}）</span>` : `<span class="ng">あと ${(td - dev).toFixed(1)}</span>`) : '';
+  }));
+  ['target','result'].forEach(k => { const s = sumPt(k), el = app.querySelector(`[data-p="${k}.総合.pt"]`); if (el) el.placeholder = s ?? ''; });
+}
+function bindUni(i) {
+  const box = $('#uni' + i);
+  const chg = box.querySelector('[data-chg]');
+  if (chg) chg.onclick = () => { E.data.choices[i] = null; E.data.choiceText[i] = ''; E.lines[i] = null; dirty(); box.innerHTML = uniCard(i); bindUni(i); };
+  const q = box.querySelector('#q' + i);
+  if (!q) return;
+  const run = async () => {
+    const text = q.value.trim(); if (text.length < 1) return;
+    E.search[i] = { q:text, k:box.querySelector('#k' + i).value, list:null };
+    try { E.search[i].list = await call('apiSearchUniv', text, E.search[i].k); } catch (e) { return fail(e); }
+    box.innerHTML = uniCard(i); bindUni(i);
+  };
+  box.querySelector('[data-srch]').onclick = run;
+  q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); run(); } };
+  box.querySelectorAll('[data-pick]').forEach(b => b.onclick = async () => {
+    const u = E.search[i].list[Number(b.dataset.j)];
+    b.disabled = true;
+    try { E.lines[i] = await call('apiUnivLine', u.code, E.exam.id); } catch (e) { return fail(e); }
+    E.data.choices[i] = u.code;
+    E.data.choiceText[i] = [u.univ, u.fac, u.dept, u.method, u.sched].filter(Boolean).join(' ') + '（' + u.kubun + '）';
+    dirty(); box.innerHTML = uniCard(i); bindUni(i);
+  });
+}
+function dirty() {
+  E.dirty = true; const st = $('#est'); if (st) st.textContent = '未保存';
+  clearTimeout(autoT);
+  if (!S.boot.user.preview) autoT = setTimeout(() => saveExam(false, true), 4000);
+}
+async function saveExam(confirm, auto) {
+  if (!E) return;
+  if (S.boot.user.preview) { if (!auto) toast('確認モードでは保存できません'); return; }
+  clearTimeout(autoT);
+  const st = $('#est'); if (st) st.textContent = confirm ? '確定・PDF作成中…' : '保存中…';
+  ['#esave','#econf'].forEach(s => { const b = $(s); if (b) b.disabled = true; });
+  try {
+    const r = await call('apiSaveExam', E.exam.id, E.data, !!confirm);
+    E.dirty = false;
+    if (confirm) { E.confirmed = r.confirmed; toast(r.mailed ? 'PDFをGmailに送りました' : '確定しました'); renderExam(); }
+    else if (st) st.textContent = auto ? '自動保存しました' : '保存しました';
+  } catch (e) { if (st) st.textContent = '保存できませんでした'; fail(e); }
+  ['#esave','#econf'].forEach(s => { const b = $(s); if (b) b.disabled = false; });
+}
+function leaveExam() { return S.view === 'exam' && E && E.dirty ? saveExam(false, true) : Promise.resolve(); }
+
+start();
+}
+</script>
+</body>
+</html>
